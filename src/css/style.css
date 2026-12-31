@@ -4,7 +4,8 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  margin: 0;
   flex-direction: column;
   padding: 20px;
   box-sizing: border-box;
@@ -97,4 +98,21 @@ body {
 
 .speaker-icon:hover {
   color: #0056b3;
+}
+
+/* Phones: keep long words on one line instead of breaking them mid-word. */
+@media (max-width: 576px) {
+  .card {
+    padding: 20px;
+  }
+
+  #question-number {
+    font-size: 1.1rem;
+  }
+
+  #word {
+    font-size: 1.6rem;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
 }
