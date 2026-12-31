@@ -59,7 +59,10 @@
                 mode = modeSelect.value;
                 loadQuestion();
             });
-            speakerIcon.addEventListener("click", () => speakText(wordContainer.innerText.trim()));
+            // Always pronounce the English word, also in "Translation → Word" mode.
+            speakerIcon.addEventListener("click", () => {
+                if (vocabulary[currentIndex]) speakText(vocabulary[currentIndex].word);
+            });
 
             async function loadVocabulary() {
                 const vocabFile = vocabSelect.value;
@@ -79,7 +82,13 @@
 
             function loadQuestion() {
                 if (currentIndex >= vocabulary.length) {
-                    showResult("🎉 Great result!", `You got all the words right! Total score: ${totalScore}`, "success", resetGame);
+                    clearInterval(timer);
+                    isProcessing = true;
+                    // The final result stays open until the player clicks "Play again".
+                    showResult("🎉 Great result!", `You finished the list: ${totalScore / 10} of ${vocabulary.length} words right. Total score: ${totalScore}`, "success", () => {
+                        isProcessing = false;
+                        resetGame();
+                    }, { timer: undefined, showConfirmButton: true, confirmButtonText: "Play again" });
                     return;
                 }
 
@@ -102,12 +111,19 @@
                     options.add(randomWord);
                 }
 
-                optionsContainer.innerHTML = shuffle([...options]).map(option =>
-                    `<button class="btn" onclick="checkAnswer(\`${option}\`)">${option}</button>`
-                ).join("");
+                // Build the buttons as DOM nodes: an answer with a quote or backtick
+                // can no longer break an inline onclick handler.
+                optionsContainer.replaceChildren(...shuffle([...options]).map(option => {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "btn";
+                    button.textContent = option;
+                    button.addEventListener("click", () => checkAnswer(option));
+                    return button;
+                }));
             }
 
-            window.checkAnswer = function (selected) {
+            function checkAnswer(selected) {
                 if (isProcessing) return;
                 isProcessing = true;
 
@@ -135,7 +151,7 @@
                             resetGame();
                         });
                     } else {
-                        showResult("❌ Wrong!", `You have made ${mistakeCount} mistakes. The game ends after 5 mistakes! Total score: ${totalScore}`, "error", () => {
+                        showResult("❌ Wrong!", `You have made ${mistakeCount} ${mistakeCount === 1 ? "mistake" : "mistakes"}. The game ends after 5 mistakes! Total score: ${totalScore}`, "error", () => {
                             isProcessing = false;
                         });
                     }
@@ -144,19 +160,22 @@
 
             function resetGame() {
                 currentIndex = mistakeCount = 0;
+                isProcessing = false;
                 totalScore = 0;
                 timeLeft = 15;
                 loadQuestion();
             }
 
             function speakText(text) {
+                if (!("speechSynthesis" in window)) return;
+                window.speechSynthesis.cancel();
                 let speech = new SpeechSynthesisUtterance(text);
                 speech.lang = "en-US";
                 window.speechSynthesis.speak(speech);
             }
 
-            function showResult(title, text, icon, callback) {
-                Swal.fire({ title, text, icon, timer: icon === "success" ? 1000 : 1500, showConfirmButton: icon !== "success", position: "top", backdrop: false }).then(callback);
+            function showResult(title, text, icon, callback, extra = {}) {
+                Swal.fire({ title, text, icon, timer: icon === "success" ? 1000 : 1500, showConfirmButton: icon !== "success", position: "top", backdrop: false, ...extra }).then(callback);
             }
 
             function capitalize(text) {
@@ -178,7 +197,10 @@
 
                     if (timeLeft <= 0) {
                         clearInterval(timer);
+                        // Ignore answer clicks while the "Time is up" alert is open.
+                        isProcessing = true;
                         showResult("⏳ Time is up!", "Let's move on to the next question.", "info", () => {
+                            isProcessing = false;
                             currentIndex++;
                             loadQuestion();
                         });
