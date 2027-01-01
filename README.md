@@ -40,19 +40,19 @@ A small **English vocabulary quiz** for Uzbek-speaking learners. Pick a word lis
 
 | Start | Question |
 | :---: | :---: |
-| ![Start screen](./screenshots/start.png) | ![A question](./screenshots/question.png) |
+| ![Start screen](./screenshots/start.webp) | ![A question](./screenshots/question.webp) |
 
 | Right answer | Wrong answer |
 | :---: | :---: |
-| ![Right answer](./screenshots/correct.png) | ![Wrong answer](./screenshots/wrong.png) |
+| ![Right answer](./screenshots/correct.webp) | ![Wrong answer](./screenshots/wrong.webp) |
 
 | Final result |
 | :---: |
-| ![Final result](./screenshots/results.png) |
+| ![Final result](./screenshots/results.webp) |
 
 | Mobile: question | Mobile: right answer | Mobile: wrong answer | Mobile: result |
 | :---: | :---: | :---: | :---: |
-| <img src="./screenshots/mobile-question.png" alt="Mobile question" width="200"> | <img src="./screenshots/mobile-correct.png" alt="Mobile right answer" width="200"> | <img src="./screenshots/mobile-wrong.png" alt="Mobile wrong answer" width="200"> | <img src="./screenshots/mobile-results.png" alt="Mobile final result" width="200"> |
+| <img src="./screenshots/mobile-question.webp" alt="Mobile question" width="200"> | <img src="./screenshots/mobile-correct.webp" alt="Mobile right answer" width="200"> | <img src="./screenshots/mobile-wrong.webp" alt="Mobile wrong answer" width="200"> | <img src="./screenshots/mobile-results.webp" alt="Mobile final result" width="200"> |
 
 ## 🎮 How to play
 
